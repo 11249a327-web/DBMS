@@ -1,0 +1,74 @@
+SQL*Plus: Release 11.2.0.1.0 Production on Thu Aug 20 04:07:43 2026
+
+Copyright (c) 1982, 2010, Oracle.  All rights reserved
+
+Enter user-name: A327@DB2021
+Enter password:
+
+Connected to:
+Oracle Database 11g Release 11.2.0.1.0 - Production
+
+SQL> CREATE TABLE emp__1 (    emp_id NUMBER PRIMARY KEY,    emp_name VARCHAR2(50),    salary NUMBER(10,2),    department VARCHAR2(30));
+
+Table created.
+
+SQL> insert into emp__1 values (105, 'akshaya',50000,'IT');
+
+1 row created.
+
+SQL> insert into emp__1 values (106, 'grishma',50000,'sales');
+
+1 row created.
+
+SQL> insert into emp__1 values (107, 'shiny',6000,'IT');
+
+1 row created.
+
+SQL> insert into emp__1 values (108, 'yogitha',65000, 'HR');
+
+1 row created.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SET SERVEROUTPUT ON;
+SQL>
+SQL> DECLARE
+  2      CURSOR emp_cursor IS
+  3          SELECT emp_id, emp_name, salary, department
+  4          FROM emp__1;
+  5
+  6      v_emp_id emp__1.emp_id%TYPE;
+  7      v_emp_name emp__1.emp_name%TYPE;
+  8      v_salary emp__1.salary%TYPE;
+  9      v_department emp__1.department%TYPE;
+ 10
+ 11  BEGIN
+ 12      OPEN emp_cursor;
+ 13
+ 14      LOOP
+ 15          FETCH emp_cursor
+ 16          INTO v_emp_id, v_emp_name, v_salary, v_department;
+ 17
+ 18          EXIT WHEN emp_cursor%NOTFOUND;
+ 19
+ 20          DBMS_OUTPUT.PUT_LINE(
+ 21              'ID: ' || v_emp_id ||
+ 22              ', Name: ' || v_emp_name ||
+ 23              ', Salary: ' || v_salary ||
+ 24              ', Department: ' || v_department
+ 25          );
+ 26      END LOOP;
+ 27
+ 28      CLOSE emp_cursor;
+ 29  END;
+ 30  /
+ID: 105, Name: akshaya, Salary: 50000, Department: IT
+ID: 106, Name: grishma, Salary: 50000, Department: sales
+ID: 107, Name: shiny, Salary: 6000, Department: IT
+ID: 108, Name: yogitha, Salary: 65000, Department: HR
+
+PL/SQL procedure successfully completed.
+
+SQL>
