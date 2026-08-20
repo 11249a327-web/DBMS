@@ -1,0 +1,118 @@
+
+SQL*Plus: Release 11.2.0.1.0 Production on Wed Aug 19 21:10:00 2026
+
+Copyright (c) 1982, 2010, Oracle.  All rights reserved.
+
+Enter user-name: A397@DB2021
+Enter password:
+
+Connected to:
+Oracle Database 11g Release 11.2.0.1.0 - Production
+
+SQL> CREATE TABLE EMPLOYEE_DETAILS1 (
+  2      EMP_ID       NUMBER(5) PRIMARY KEY,
+  3      EMP_NAME     VARCHAR2(50),
+  4      SALARY       NUMBER(10,2),
+  5      DEPARTMENT   VARCHAR2(30)
+  6  );
+
+Table created.
+
+SQL> INSERT INTO EMPLOYEE_DETAILS1
+  2  VALUES (101, 'Rahul', 35000, 'IT');
+
+1 row created.
+
+SQL>
+SQL> INSERT INTO EMPLOYEE_DETAILS1
+  2  VALUES (102, 'Amit', 42000, 'HR');
+
+1 row created.
+
+SQL>
+SQL> INSERT INTO EMPLOYEE_DETAILS1
+  2  VALUES (103, 'Priya', 50000, 'IT');
+
+1 row created.
+
+SQL>
+SQL> INSERT INTO EMPLOYEE_DETAILS1
+  2  VALUES (104, 'Neha', 38000, 'Finance');
+
+1 row created.
+
+SQL>
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SET SERVEROUTPUT ON;
+SQL>
+SQL> DECLARE
+  2      CURSOR EMP_CURSOR IS
+  3          SELECT EMP_ID, EMP_NAME, SALARY, DEPARTMENT
+  4          FROM EMPLOYEE_DETAILS1;
+  5
+  6      V_ID         EMPLOYEE_DETAILS1.EMP_ID%TYPE;
+  7      V_NAME       EMPLOYEE_DETAILS1.EMP_NAME%TYPE;
+  8      V_SALARY     EMPLOYEE_DETAILS1.SALARY%TYPE;
+  9      V_DEPARTMENT EMPLOYEE_DETAILS1.DEPARTMENT%TYPE;
+ 10
+ 11  BEGIN
+ 12      OPEN EMP_CURSOR;
+ 13
+ 14      LOOP
+ 15          FETCH EMP_CURSOR
+ 16          INTO V_ID, V_NAME, V_SALARY, V_DEPARTMENT;
+ 17
+ 18          EXIT WHEN EMP_CURSOR%NOTFOUND;
+ 19
+ 20          DBMS_OUTPUT.PUT_LINE(
+ 21              'ID: ' || V_ID ||
+ 22              ', NAME: ' || V_NAME ||
+ 23              ', SALARY: ' || V_SALARY ||
+ 24              ', DEPARTMENT: ' || V_DEPARTMENT
+ 25          );
+ 26      END LOOP;
+ 27
+ 28      CLOSE EMP_CURSOR;
+ 29  END;
+ 30  /
+
+ID: 101, NAME: Rahul, SALARY: 35000, DEPARTMENT: IT
+ID: 102, NAME: Amit, SALARY: 42000, DEPARTMENT: HR
+ID: 103, NAME: Priya, SALARY: 50000, DEPARTMENT: IT
+ID: 104, NAME: Neha, SALARY: 38000, DEPARTMENT: Finance
+
+PL/SQL procedure successfully completed.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

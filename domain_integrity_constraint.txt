@@ -1,0 +1,88 @@
+SQL> CREATE TABLE STUDENT_DATABASE (
+  2      STUDENT_ID NUMBER(5),
+  3      STUDENT_NAME VARCHAR2(50) NOT NULL,
+  4      AGE NUMBER(2) CHECK (AGE BETWEEN 16 AND 30),
+  5      GENDER VARCHAR2(10) CHECK (GENDER IN ('MALE', 'FEMALE', 'OTHER')),
+  6      EMAIL VARCHAR2(100),
+  7      COURSE VARCHAR2(30) DEFAULT 'BCA',
+  8      MARKS NUMBER(5,2) CHECK (MARKS BETWEEN 0 AND 100),
+  9      CITY VARCHAR2(30) DEFAULT 'Delhi'
+ 10  );
+
+Table created.
+
+SQL> INSERT INTO STUDENT_DATABASE
+  2  VALUES (101, 'Rahul', 20, 'MALE', 'rahul@gmail.com', 'BCA', 85, 'Delhi');
+
+1 row created.
+
+SQL>
+SQL> INSERT INTO STUDENT_DATABASE
+  2  VALUES (102, 'Priya', 21, 'FEMALE', 'priya@gmail.com', 'BCA', 92, 'Mumbai');
+
+1 row created.
+
+SQL>
+SQL> INSERT INTO STUDENT_DATABASE
+  2  VALUES (103, 'Amit', 19, 'MALE', 'amit@gmail.com', 'BBA', 76, 'Pune');
+
+1 row created.
+
+SQL>
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM STUDENT_DATABASE;
+
+STUDENT_ID STUDENT_NAME                                              AGE
+---------- -------------------------------------------------- ----------
+GENDER
+----------
+EMAIL
+--------------------------------------------------------------------------------
+COURSE                              MARKS CITY
+------------------------------ ---------- ------------------------------
+       101 Rahul                                                      20
+MALE
+rahul@gmail.com
+BCA                                    85 Delhi
+
+
+STUDENT_ID STUDENT_NAME                                              AGE
+---------- -------------------------------------------------- ----------
+GENDER
+----------
+EMAIL
+--------------------------------------------------------------------------------
+COURSE                              MARKS CITY
+------------------------------ ---------- ------------------------------
+       102 Priya                                                      21
+FEMALE
+priya@gmail.com
+BCA                                    92 Mumbai
+
+
+STUDENT_ID STUDENT_NAME                                              AGE
+---------- -------------------------------------------------- ----------
+GENDER
+----------
+EMAIL
+--------------------------------------------------------------------------------
+COURSE                              MARKS CITY
+------------------------------ ---------- ------------------------------
+       103 Amit                                                       19
+MALE
+amit@gmail.com
+BBA                                    76 Pune
+
+
+SQL> INSERT INTO STUDENT_DATABASE
+  2  VALUES (104, 'Neha', 20, 'FEMALE', 'neha@gmail.com', 'BCA', 120, 'Delhi');
+INSERT INTO STUDENT_DATABASE
+*
+ERROR at line 1:
+ORA-02290: check constraint (A397.SYS_C0032833) violated
+
+
+SQL>

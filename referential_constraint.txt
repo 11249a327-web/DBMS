@@ -1,0 +1,79 @@
+
+SQL*Plus: Release 11.2.0.1.0 Production on Wed Aug 19 21:50:30 2026
+
+Copyright (c) 1982, 2010, Oracle.  All rights reserved.
+
+Enter user-name: A397@DB2021
+Enter password:
+
+Connected to:
+Oracle Database 11g Release 11.2.0.1.0 - Production
+
+SQL> CREATE TABLE LIBRARY1 (
+  2      LIBRARY_ID NUMBER(5) PRIMARY KEY,
+  3      LIBRARY_NAME VARCHAR2(50) NOT NULL,
+  4      LOCATION VARCHAR2(50)
+  5  );
+
+Table created.
+
+SQL> INSERT INTO LIBRARY1 VALUES (1, 'Central Library', 'Delhi');
+
+1 row created.
+
+SQL> INSERT INTO LIBRARY1 VALUES (2, 'City Library', 'Sonipat');
+
+1 row created.
+
+SQL> INSERT INTO LIBRARY1 VALUES (3, 'College Library', 'Rohtak');
+
+1 row created.
+
+SQL>
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> CREATE TABLE BOOK1 (
+  2      BOOK_ID NUMBER(5) PRIMARY KEY,
+  3      BOOK_NAME VARCHAR2(100) NOT NULL,
+  4      AUTHOR VARCHAR2(50),
+  5      LIBRARY_ID NUMBER(5) REFERENCES LIBRARY1(LIBRARY_ID)
+  6  );
+
+Table created.
+
+SQL> INSERT INTO BOOK1 VALUES (101, 'Oracle Database', 'John Smith', 1);
+
+1 row created.
+
+SQL> INSERT INTO BOOK1 VALUES (102, 'PL/SQL Programming', 'James Brown', 2);
+
+1 row created.
+
+SQL> INSERT INTO BOOK1 VALUES (103, 'Database Systems', 'Thomas Connolly', 3);
+
+1 row created.
+
+SQL>
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM LIBRARY1;
+
+LIBRARY_ID LIBRARY_NAME
+---------- --------------------------------------------------
+LOCATION
+--------------------------------------------------
+         1 Central Library
+Delhi
+
+         2 City Library
+Sonipat
+
+         3 College Library
+Rohtak
+
+
+SQL>

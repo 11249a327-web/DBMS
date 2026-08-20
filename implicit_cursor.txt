@@ -1,0 +1,64 @@
+
+SQL> CREATE TABLE CUSTOMER_DETAILS (
+  2      CUSTOMER_ID NUMBER PRIMARY KEY,
+  3      CUSTOMER_NAME VARCHAR2(50),
+  4      EMAIL VARCHAR2(100),
+  5      CITY VARCHAR2(50)
+  6  );
+
+Table created.
+
+SQL> INSERT INTO CUSTOMER_DETAILS VALUES
+  2  (101, 'Rahul', 'rahul@gmail.com', 'Delhi');
+
+1 row created.
+
+SQL>
+SQL> INSERT INTO CUSTOMER_DETAILS VALUES
+  2  (102, 'Priya', 'priya@gmail.com', 'Mumbai');
+
+1 row created.
+
+SQL>
+SQL> INSERT INTO CUSTOMER_DETAILS VALUES
+  2  (103, 'Amit', 'amit@gmail.com', 'Pune');
+
+1 row created.
+
+SQL>
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SET SERVEROUTPUT ON;
+SQL>
+SQL> DECLARE
+  2      V_ID    CUSTOMER_DETAILS.CUSTOMER_ID%TYPE;
+  3      V_NAME  CUSTOMER_DETAILS.CUSTOMER_NAME%TYPE;
+  4      V_EMAIL CUSTOMER_DETAILS.EMAIL%TYPE;
+  5      V_CITY  CUSTOMER_DETAILS.CITY%TYPE;
+  6
+  7  BEGIN
+  8      SELECT CUSTOMER_ID,
+  9             CUSTOMER_NAME,
+ 10             EMAIL,
+ 11             CITY
+ 12      INTO   V_ID,
+ 13             V_NAME,
+ 14             V_EMAIL,
+ 15             V_CITY
+ 16      FROM CUSTOMER_DETAILS
+ 17      WHERE CUSTOMER_ID = 101;
+ 18
+ 19      DBMS_OUTPUT.PUT_LINE('Customer ID: ' || V_ID);
+ 20      DBMS_OUTPUT.PUT_LINE('Customer Name: ' || V_NAME);
+ 21      DBMS_OUTPUT.PUT_LINE('Email: ' || V_EMAIL);
+ 22      DBMS_OUTPUT.PUT_LINE('City: ' || V_CITY);
+ 23  END;
+ 24  /
+Customer ID: 101
+Customer Name: Rahul
+Email: rahul@gmail.com
+City: Delhi
+
+PL/SQL procedure successfully completed.

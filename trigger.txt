@@ -1,0 +1,52 @@
+
+SQL> CREATE TABLE SALARY_AUDIT (
+  2      EMP_ID       NUMBER(5),
+  3      OLD_SALARY   NUMBER(10,2),
+  4      NEW_SALARY   NUMBER(10,2),
+  5      CHANGE_DATE  DATE
+  6  );
+
+Table created.
+
+SQL> CREATE OR REPLACE TRIGGER TRG_SALARY_UPDATE
+  2  AFTER UPDATE OF SALARY
+  3  ON EMPLOYEE_DETAILS1
+  4  FOR EACH ROW
+  5  BEGIN
+  6      INSERT INTO SALARY_AUDIT
+  7      (
+  8          EMP_ID,
+  9          OLD_SALARY,
+ 10          NEW_SALARY,
+ 11          CHANGE_DATE
+ 12      )
+ 13      VALUES
+ 14      (
+ 15          :OLD.EMP_ID,
+ 16          :OLD.SALARY,
+ 17          :NEW.SALARY,
+ 18          SYSDATE
+ 19      );
+ 20  END;
+ 21  /
+
+Trigger created.
+
+SQL> UPDATE EMPLOYEE_DETAILS1
+  2  SET SALARY = 40000
+  3  WHERE EMP_ID = 101;
+
+1 row updated.
+
+SQL>
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM SALARY_AUDIT;
+
+    EMP_ID OLD_SALARY NEW_SALARY CHANGE_DA
+---------- ---------- ---------- ---------
+       101      35000      40000 20-AUG-26
+
+SQL>
