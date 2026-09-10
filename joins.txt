@@ -1,0 +1,150 @@
+
+Enter user-name: A327@DB2021
+Enter password:
+
+Connected to:
+Oracle Database 11g Release 11.2.0.1.0 - Production
+
+SQL> CREATE DATABASE food_db;
+CREATE DATABASE food_db
+*
+ERROR at line 1:
+ORA-01501: CREATE DATABASE failed
+ORA-01100: database already mounted
+
+
+SQL> CREATE TABLE food_1 (
+  2      food_id INT PRIMARY KEY,
+  3      food_name VARCHAR(50),
+  4      price INT
+  5  );
+
+Table created.
+
+SQL> INSERT INTO food_1 (food_id, food_name, price)
+  2  VALUES
+  3  (1, 'Pizza', 250),
+  4  (2, 'Burger', 150),
+  5  (3, 'Biryani', 200),
+  6  (4, 'Dosa', 80);
+(1, 'Pizza', 250),
+                 *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended
+
+
+SQL> INSERT ALL
+  2      INTO food_1 (food_id, food_name, price) VALUES (1, 'Pizza', 250)
+  3      INTO food_1 (food_id, food_name, price) VALUES (2, 'Burger', 150)
+  4      INTO food_1 (food_id, food_name, price) VALUES (3, 'Biryani', 200)
+  5      INTO food_1 (food_id, food_name, price) VALUES (4, 'Dosa', 80)
+  6  SELECT * FROM dual;
+
+4 rows created.
+
+SQL> CREATE TABLE food_2 (
+  2      food_id NUMBER,
+  3      restaurant VARCHAR2(50),
+  4      quantity NUMBER
+  5  );
+
+Table created.
+
+SQL> INSERT ALL
+  2      INTO food_2 (food_id, restaurant, quantity) VALUES (1, 'Pizza Hut', 10)
+  3      INTO food_2 (food_id, restaurant, quantity) VALUES (2, 'Burger King', 20)
+  4      INTO food_2 (food_id, restaurant, quantity) VALUES (3, 'Biryani House', 15)
+  5      INTO food_2 (food_id, restaurant, quantity) VALUES (5, 'Dominos', 8)
+  6  SELECT * FROM dual;
+
+4 rows created.
+
+SQL> SELECT * FROM food_2;
+
+   FOOD_ID RESTAURANT                                           QUANTITY
+---------- -------------------------------------------------- ----------
+         1 Pizza Hut                                                  10
+         2 Burger King                                                20
+         3 Biryani House                                              15
+         5 Dominos                                                     8
+
+SQL> SELECT *
+  2  FROM food_1, food_2
+  3  WHERE food_1.food_id = food_2.food_id;
+
+   FOOD_ID FOOD_NAME                                               PRICE
+---------- -------------------------------------------------- ----------
+   FOOD_ID RESTAURANT                                           QUANTITY
+---------- -------------------------------------------------- ----------
+         1 Pizza                                                     250
+         1 Pizza Hut                                                  10
+
+         2 Burger                                                    150
+         2 Burger King                                                20
+
+         3 Biryani                                                   200
+         3 Biryani House                                              15
+
+
+SQL> SELECT
+  2      f1.food_id,
+  3      f1.food_name,
+  4      f1.price,
+  5      f2.restaurant,
+  6      f2.quantity
+  7  FROM food_1 f1
+  8  LEFT JOIN food_2 f2
+  9  ON f1.food_id = f2.food_id;
+
+   FOOD_ID FOOD_NAME                                               PRICE
+---------- -------------------------------------------------- ----------
+RESTAURANT                                           QUANTITY
+-------------------------------------------------- ----------
+         1 Pizza                                                     250
+Pizza Hut                                                  10
+
+         2 Burger                                                    150
+Burger King                                                20
+
+         3 Biryani                                                   200
+Biryani House                                              15
+
+
+   FOOD_ID FOOD_NAME                                               PRICE
+---------- -------------------------------------------------- ----------
+RESTAURANT                                           QUANTITY
+-------------------------------------------------- ----------
+         4 Dosa                                                       80
+
+
+
+SQL> SELECT
+  2      f1.food_id,
+  3      f1.food_name,
+  4      f1.price,
+  5      f2.restaurant,
+  6      f2.quantity
+  7  FROM food_1 f1
+  8  RIGHT JOIN food_2 f2
+  9  ON f1.food_id = f2.food_id;
+
+   FOOD_ID FOOD_NAME                                               PRICE
+---------- -------------------------------------------------- ----------
+RESTAURANT                                           QUANTITY
+-------------------------------------------------- ----------
+         1 Pizza                                                     250
+Pizza Hut                                                  10
+
+         2 Burger                                                    150
+Burger King                                                20
+
+         3 Biryani                                                   200
+Biryani House                                              15
+
+
+   FOOD_ID FOOD_NAME                                               PRICE
+---------- -------------------------------------------------- ----------
+RESTAURANT                                           QUANTITY
+-------------------------------------------------- ----------
+
+Dominos                                                     8
