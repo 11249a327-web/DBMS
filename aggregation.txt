@@ -1,0 +1,73 @@
+SQL> CREATE TABLE TECHNOVA (
+  2      ID INT,
+  3      NAME VARCHAR(30),
+  4      DEPARTMENT VARCHAR(20),
+  5      SALARY INT
+  6  );
+
+Table created.
+
+SQL> INSERT INTO TECHNOVA VALUES (1, 'Akshaya', 'IT', 30000);
+
+1 row created.
+
+SQL> INSERT INTO TECHNOVA VALUES (2, 'Rahul', 'HR', 25000);
+
+1 row created.
+
+SQL> INSERT INTO TECHNOVA VALUES (3, 'Priya', 'IT', 40000);
+
+1 row created.
+
+SQL> INSERT INTO TECHNOVA VALUES (4, 'Arun', 'Finance', 35000);
+
+1 row created.
+
+SQL> INSERT INTO TECHNOVA VALUES (5, 'Divya', 'HR', 28000);
+
+1 row created.
+
+SQL> SELECT * FROM TECHNOVA;
+
+        ID NAME                           DEPARTMENT               SALARY
+---------- ------------------------------ -------------------- ----------
+         1 Akshaya                        IT                        30000
+         2 Rahul                          HR                        25000
+         3 Priya                          IT                        40000
+         4 Arun                           Finance                   35000
+         5 Divya                          HR                        28000
+
+SQL> SELECT COUNT(*) AS TOTAL_EMPLOYEES
+  2  FROM TECHNOVA;
+
+TOTAL_EMPLOYEES
+---------------
+              5
+
+SQL> SELECT SUM(SALARY) AS TOTAL_SALARY
+  2  FROM TECHNOVA;
+
+TOTAL_SALARY
+------------
+      158000
+
+SQL> SELECT AVG(SALARY) AS AVERAGE_SALARY
+  2  FROM TECHNOVA;
+
+AVERAGE_SALARY
+--------------
+         31600
+
+SQL> SELECT MAX(SALARY) AS HIGHEST_SALARY
+  2  FROM TECHNOVA;
+
+HIGHEST_SALARY
+--------------
+         40000
+
+SQL> SELECT MIN(SALARY) AS LOWEST_SALARY
+  2  FROM TECHNOVA;
+
+LOWEST_SALARY
+-------------
+        25000
