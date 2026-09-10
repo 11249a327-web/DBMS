@@ -3,7 +3,7 @@ SQL*Plus: Release 11.2.0.1.0 Production on Wed Aug 19 21:50:30 2026
 
 Copyright (c) 1982, 2010, Oracle.  All rights reserved.
 
-Enter user-name: A397@DB2021
+Enter user-name: A327@DB2021
 Enter password:
 
 Connected to:
